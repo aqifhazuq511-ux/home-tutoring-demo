@@ -1,11 +1,19 @@
-/* Colours used on the whole page. Change one here and it changes everywhere. */
+/* Colours and movement used on the whole page. */
 :root {
+  --yellow: #ffd23f;  /* the table */
   --teal: #0a6f78;    /* secondary school uniform */
   --navy: #14284b;    /* primary school uniform */
-  --yellow: #ffd23f;  /* pencil */
   --red: #b3263e;     /* exercise book cover */
-  --pale: #e3f3f2;
+  --line: #c3d9e2;    /* ruled lines */
   --white: #ffffff;
+
+  /* Starts fast and settles gently, so the page feels quick */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Fade between the English and Bahasa Melayu pages */
+@view-transition {
+  navigation: auto;
 }
 
 /* Basics */
@@ -27,30 +35,32 @@ h1, h2, h3, p {
 }
 
 h1, h2, h3 {
-  line-height: 1.15;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 h2 {
-  font-size: 32px;
-}
-
-h3 {
-  font-size: 21px;
+  font-size: 34px;
 }
 
 h2 + p {
   margin-top: 12px;
 }
 
+h3 {
+  font-size: 21px;
+}
+
 /* Space around each part. max() keeps the content centred on wide screens. */
-.hero, section, footer {
-  padding: 56px max(20px, (100% - 1120px) / 2);
+.table, section, footer {
+  padding: 72px max(20px, (100% - 1120px) / 2);
 }
 
 .brand {
   font-size: 22px;
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .demo {
@@ -61,72 +71,135 @@ h2 + p {
   text-align: center;
 }
 
-/* 1. Headline */
-.hero {
-  padding-top: 28px;
-  padding-bottom: 32px;
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* The button shrinks a little when pressed, so you feel that it worked */
+.button {
+  display: inline-block;
+  padding: 15px 28px;
+  border-radius: 10px;
   background: var(--teal);
   color: var(--white);
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease;
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:focus-visible {
+  outline-color: var(--navy);
+}
+
+/* 1. Headline */
+.table {
+  position: relative;
+  overflow: hidden;
+  padding-top: 20px;
+  padding-bottom: 150px;
+  background: var(--yellow);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.language {
+  padding: 10px 0;
+  color: var(--navy);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.open-book {
+  position: relative;
+  z-index: 1;  /* keeps the book on top of the plate and the glass */
+  margin-top: 16px;
+  overflow: hidden;
+  border: 8px solid var(--red);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 2px 0 #8d1c30, 0 18px 30px -12px rgb(110 75 0 / 45%);
+}
+
+.left-page {
+  padding: 32px 22px 28px;
 }
 
 h1 {
-  margin-top: 28px;
-  font-size: 40px;
+  font-size: 38px;
   font-weight: 700;
 }
 
 .benefit {
-  max-width: 30em;
-  margin-top: 16px;
+  max-width: 28em;
+  margin: 16px 0 24px;
   font-size: 19px;
-}
-
-.button {
-  display: inline-block;
-  margin-top: 24px;
-  padding: 14px 28px;
-  border-radius: 8px;
-  background: var(--yellow);
-  color: var(--navy);
-  font-size: 19px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.button:hover {
-  background: var(--white);
-}
-
-a:focus-visible {
-  outline: 3px solid var(--white);
-  outline-offset: 4px;
 }
 
 .note {
-  max-width: 26em;
-  margin-top: 14px;
+  max-width: 28em;
+  margin-top: 16px;
   font-size: 15px;
 }
 
-.hero img {
+.right-page {
   display: block;
   width: 100%;
-  max-width: 560px;
   height: auto;
-  margin: 28px auto 0;
+  aspect-ratio: 440 / 400;  /* the drawing is taller, so show its top part */
+  object-fit: cover;
+  object-position: top;
+  border-top: 2px solid var(--line);
 }
 
-/* 2. Packages: each one looks like an exercise book with a white label */
+.drink, .kuih {
+  position: absolute;
+  bottom: -30px;
+  height: auto;
+  animation: put-down 600ms var(--ease-out) both;
+}
+
+.drink {
+  right: 20px;
+  width: 140px;
+  animation-delay: 80ms;
+}
+
+.kuih {
+  left: -10px;
+  width: 180px;
+}
+
+@keyframes put-down {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+
+/* 2. Packages: each one is an exercise book with a white label */
 .books {
   display: grid;
   gap: 24px;
-  margin-top: 32px;
+  margin-top: 36px;
 }
 
 .book {
-  padding: 28px 20px 20px 36px;
-  border-left: 14px solid rgb(0 0 0 / 25%);  /* the book's spine */
-  border-radius: 4px 14px 14px 4px;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 16px 16px 32px;
+  border-radius: 5px 16px 16px 5px;
+  box-shadow: inset 14px 0 0 rgb(0 0 0 / 22%);  /* the book's spine */
   color: var(--white);
 }
 
@@ -135,13 +208,30 @@ a:focus-visible {
 .spm     { background: var(--red); }
 
 .book h3 {
-  font-size: 27px;
+  font-size: 24px;
+}
+
+.price {
+  margin-top: 14px;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.price span {
+  display: block;
+  margin-top: 10px;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .book dl {
-  margin: 20px 0 0;
-  padding: 6px 18px 14px;
-  border-radius: 4px;
+  flex: 1;  /* makes the three labels the same height */
+  margin: 24px 0 0;
+  padding: 6px 18px 18px;
+  border-radius: 4px 8px 8px 4px;
   background: var(--white);
   color: var(--navy);
 }
@@ -153,91 +243,176 @@ a:focus-visible {
 
 .book dd {
   margin: 0;
-  padding-bottom: 8px;
-  border-bottom: 1px solid #a9c9d6;  /* a ruled line */
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
   font-weight: 600;
   line-height: 1.45;
 }
 
-.book .price {
+.book dd:last-child {
+  padding-bottom: 0;
   border-bottom: 0;
-  font-size: 24px;
 }
 
 /* 3. How it works */
 .how {
-  background: var(--yellow);
+  background: var(--teal);
+  color: var(--white);
 }
 
 .how ol {
   display: grid;
-  gap: 28px;
-  margin: 28px 0 0;
+  gap: 32px;
+  margin: 36px 0 40px;
   padding: 0;
   list-style: none;
   counter-reset: step;
 }
 
 .how li {
-  position: relative;
-  padding-left: 64px;
   counter-increment: step;
 }
 
 /* The big step number */
 .how li::before {
   content: counter(step);
-  position: absolute;
-  top: 0;
-  left: 0;
-  font-size: 56px;
+  display: block;
+  margin-bottom: 14px;
+  color: var(--yellow);
+  font-size: 64px;
   font-weight: 700;
   line-height: 0.9;
 }
 
-.how li p,
-.answers p {
+.how li p {
+  max-width: 24em;
   margin-top: 8px;
 }
 
-/* 4. Common questions */
-.questions {
-  background: var(--pale);
+.how .button {
+  background: var(--yellow);
+  color: var(--navy);
 }
 
+.how .button:focus-visible {
+  outline-color: var(--white);
+}
+
+/* 4. Common questions */
 .answers {
-  display: grid;
-  gap: 28px 56px;
-  margin-top: 28px;
+  margin-top: 24px;
+}
+
+details {
+  border-bottom: 1px solid var(--line);
+}
+
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The plus sign turns into a cross when the answer is open */
+summary::after {
+  content: "+";
+  color: var(--teal);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 200ms var(--ease-out);
+}
+
+details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+details p {
+  max-width: 38em;
+  padding-bottom: 24px;
+}
+
+details[open] p {
+  animation: show-answer 200ms var(--ease-out);
+}
+
+@keyframes show-answer {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }
 
 /* 5. Footer */
 footer {
-  padding-top: 36px;
-  padding-bottom: 36px;
+  padding-top: 40px;
+  padding-bottom: 40px;
   background: var(--navy);
   color: var(--white);
+}
+
+footer p + p {
+  margin-top: 10px;
 }
 
 footer a {
   color: var(--yellow);
 }
 
+/* Hover colours, only for a mouse. Phones would leave them stuck on. */
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: #085a62;
+  }
+
+  .how .button:hover {
+    background: var(--white);
+  }
+}
+
 /* Wider screens: put things side by side */
-@media (min-width: 700px) {
-  .hero {
+@media (min-width: 760px) {
+  .table {
+    padding-bottom: 110px;
+  }
+
+  .open-book {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 32px;
-    align-items: center;
   }
 
-  .hero img {
-    margin-top: 0;
+  .left-page {
+    align-self: center;
+    padding: 48px 32px 44px 44px;
   }
 
-  .answers {
-    grid-template-columns: 1fr 1fr;
+  .right-page {
+    height: 100%;
+    border-top: 0;
+    border-left: 3px solid var(--line);  /* the fold */
+  }
+
+  .drink {
+    right: 6%;
+    bottom: -60px;
+    width: 190px;
+  }
+
+  .kuih {
+    left: 4%;
+    bottom: -100px;
+    width: 230px;
   }
 
   .how ol {
@@ -247,14 +422,45 @@ footer a {
 
 @media (min-width: 960px) {
   h1 {
-    font-size: 54px;
+    font-size: 50px;
   }
 
   h2 {
-    font-size: 40px;
+    font-size: 44px;
   }
 
   .books {
     grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .questions {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+  }
+
+  .answers {
+    margin-top: 0;
+  }
+}
+
+/* Some people turn off movement on their device. Keep the fades, drop the rest. */
+@media (prefers-reduced-motion: reduce) {
+  .drink, .kuih, details[open] p {
+    animation-name: fade;
+  }
+
+  .button, summary::after {
+    transition: none;
+  }
+
+  .button:active {
+    transform: none;
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
   }
 }
