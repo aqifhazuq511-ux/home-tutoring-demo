@@ -1,0 +1,260 @@
+/* Colours used on the whole page. Change one here and it changes everywhere. */
+:root {
+  --teal: #0a6f78;    /* secondary school uniform */
+  --navy: #14284b;    /* primary school uniform */
+  --yellow: #ffd23f;  /* pencil */
+  --red: #b3263e;     /* exercise book cover */
+  --pale: #e3f3f2;
+  --white: #ffffff;
+}
+
+/* Basics */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--navy);
+  font-family: Lexend, Verdana, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 32px;
+}
+
+h3 {
+  font-size: 21px;
+}
+
+h2 + p {
+  margin-top: 12px;
+}
+
+/* Space around each part. max() keeps the content centred on wide screens. */
+.hero, section, footer {
+  padding: 56px max(20px, (100% - 1120px) / 2);
+}
+
+.brand {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.demo {
+  padding: 10px 20px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 15px;
+  text-align: center;
+}
+
+/* 1. Headline */
+.hero {
+  padding-top: 28px;
+  padding-bottom: 32px;
+  background: var(--teal);
+  color: var(--white);
+}
+
+h1 {
+  margin-top: 28px;
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.benefit {
+  max-width: 30em;
+  margin-top: 16px;
+  font-size: 19px;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 14px 28px;
+  border-radius: 8px;
+  background: var(--yellow);
+  color: var(--navy);
+  font-size: 19px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--white);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
+}
+
+.note {
+  max-width: 26em;
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  margin: 28px auto 0;
+}
+
+/* 2. Packages: each one looks like an exercise book with a white label */
+.books {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.book {
+  padding: 28px 20px 20px 36px;
+  border-left: 14px solid rgb(0 0 0 / 25%);  /* the book's spine */
+  border-radius: 4px 14px 14px 4px;
+  color: var(--white);
+}
+
+.primary { background: var(--navy); }
+.lower   { background: var(--teal); }
+.spm     { background: var(--red); }
+
+.book h3 {
+  font-size: 27px;
+}
+
+.book dl {
+  margin: 20px 0 0;
+  padding: 6px 18px 14px;
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--navy);
+}
+
+.book dt {
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.book dd {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #a9c9d6;  /* a ruled line */
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.book .price {
+  border-bottom: 0;
+  font-size: 24px;
+}
+
+/* 3. How it works */
+.how {
+  background: var(--yellow);
+}
+
+.how ol {
+  display: grid;
+  gap: 28px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.how li {
+  position: relative;
+  padding-left: 64px;
+  counter-increment: step;
+}
+
+/* The big step number */
+.how li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.how li p,
+.answers p {
+  margin-top: 8px;
+}
+
+/* 4. Common questions */
+.questions {
+  background: var(--pale);
+}
+
+.answers {
+  display: grid;
+  gap: 28px 56px;
+  margin-top: 28px;
+}
+
+/* 5. Footer */
+footer {
+  padding-top: 36px;
+  padding-bottom: 36px;
+  background: var(--navy);
+  color: var(--white);
+}
+
+footer a {
+  color: var(--yellow);
+}
+
+/* Wider screens: put things side by side */
+@media (min-width: 700px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .hero img {
+    margin-top: 0;
+  }
+
+  .answers {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .how ol {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (min-width: 960px) {
+  h1 {
+    font-size: 54px;
+  }
+
+  h2 {
+    font-size: 40px;
+  }
+
+  .books {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
